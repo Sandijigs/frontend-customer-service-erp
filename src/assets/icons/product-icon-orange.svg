@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" fill="none"><rect id="backgroundrect" width="100%" height="100%" x="0" y="0" fill="none" stroke="none"/>
+
+<defs>
+<clipPath id="clip0_4916_1922">
+<rect width="24" height="24" fill="white" y="0" x="0.1063690036535263" id="svg_1"/>
+</clipPath>
+</defs>
+<g class="currentLayer" style=""><title>Layer 1</title><g id="inventory_2_black_24dp 1" clip-path="url(#clip0_4916_1922)" class="selected" fill-opacity="1" fill="#ff660a">
+<g id="Group" fill="#ff660a">
+<g id="Group_2" fill="#ff660a">
+<path id="Vector" d="M20.1064 2H4.10637C3.10637 2 2.10637 2.9 2.10637 4V7.01C2.10637 7.73 2.53637 8.35 3.10637 8.7V20C3.10637 21.1 4.20637 22 5.10637 22H19.1064C20.0064 22 21.1064 21.1 21.1064 20V8.7C21.6764 8.35 22.1064 7.73 22.1064 7.01V4C22.1064 2.9 21.1064 2 20.1064 2ZM19.1064 20H5.10637V9H19.1064V20ZM20.1064 7H4.10637V4H20.1064V7Z" fill="#ff660a"/>
+<path id="Vector_2" d="M15.1064 12H9.10637V14H15.1064V12Z" fill="#ff660a"/>
+</g>
+</g>
+</g></g></svg>
