@@ -9,6 +9,16 @@ import PieChartComponent from "../../components/charts/pie-chart";
 import { Checkbox } from "antd";
 
 import CardTable from "@/components/card-components/CardTable";
+import {
+  CURRENT_USER,
+  TASKS,
+  TOTAL_TASKS,
+  CUSTOMERS,
+  SEGMENTS,
+  RECENT_TASKS,
+  formatNumber,
+  percentOf,
+} from "@/constants/dashboard";
 
 const Home = () => {
   const columns = [
@@ -108,63 +118,13 @@ const Home = () => {
     },
   ];
 
-  const dataSource: { [key: string]: React.ReactNode }[] = [
-    {
-      checkbox: <Checkbox />,
-      "S/N": "110101010100",
-      Assignee: "Paul Jack",
-      Category: "Personal Info",
-      "Request Details": "Kindly verify phone...",
-      "Date/Time": "02/09/2022, 10.23.03",
-      "Due Date/Time": "02/09/2022, 10.23.03",
-      "SLA ID/Time Used": "101010",
-      Status: "Review",
-      Priority: "high",
-      Actions: "View",
-    },
-    {
-      "S/N": "110101010100",
-      Assignee: "Sarah fergurson",
-      Category: "Personal",
-      "Request Details": "in review",
-      "Date/Time": "09/04/1934",
-      "Due Date/Time": "09/04/1934",
-      "SLA ID/Time Used": "101010",
-      Status: "Open",
-      Priority: "high",
-      Actions: "View",
-    },
-    {
-      "S/N": "110101010100",
-      Assignee: "Sarah fergurson",
-      Category: "Personal",
-      "Request Details": "in review",
-      "Date/Time": "09/04/1934",
-      "Due Date/Time": "09/04/1934",
-      "SLA ID/Time Used": "101010",
-      Status: "Completed",
-      Priority: "high",
-      Actions: "View",
-    },
-    {
-      "S/N": "110101010100",
-      Assignee: "Sarah fergurson",
-      Category: "Personal",
-      "Request Details": "in review",
-      "Date/Time": "09/04/1934",
-      "Due Date/Time": "09/04/1934",
-      "SLA ID/Time Used": "101010",
-      Status: "Overdue",
-      Priority: "high",
-      Actions: "View",
-    },
-  ];
+  const dataSource: { [key: string]: React.ReactNode }[] = RECENT_TASKS;
   return (
     <div className="w-full mt-1 bg-[#F9FDFF] px-6">
       <div className="flex flex-col items-start gap-3  mt-6">
         <div className="flex flex-col items-start gap-1">
           <h3 className="text-24 font-bold leading-6 text-center text-[#002639]">
-            Hello Simbiat Buhari,
+            Hello {CURRENT_USER.name},
           </h3>
           <p className="text-16 text-center leading-6 font-bold text-[#7398B3]">
             Welcome to your dashboard
@@ -175,7 +135,7 @@ const Home = () => {
       <div className="w-full flex flex-wrap gap-x-[2%] gap-y-5 mt-[20px] ">
         <TaskCard
           title="All Tasks"
-          amount="1000"
+          amount={formatNumber(TOTAL_TASKS)}
           iconbackground="bg-[#E9F4FE]"
           icon={
             <svg
@@ -194,7 +154,7 @@ const Home = () => {
         />
         <TaskCard
           title="Your Open Tasks"
-          amount="597"
+          amount={formatNumber(TASKS.open + TASKS.inProgress)}
           iconbackground="bg-[#FFF5E5]"
           icon={
             <svg
@@ -213,7 +173,7 @@ const Home = () => {
         />
         <TaskCard
           title="Your Completed Tasks"
-          amount="597"
+          amount={formatNumber(TASKS.completed)}
           iconbackground="bg-[#EDF7ED]"
           icon={
             <svg
@@ -231,8 +191,8 @@ const Home = () => {
           }
         />
         <TaskCard
-          title="Your overdue Tasks"
-          amount="597"
+          title="Your Overdue Tasks"
+          amount={formatNumber(TASKS.overdue)}
           iconbackground="bg-[#F2E7FE]"
           icon={
             <svg
@@ -251,7 +211,7 @@ const Home = () => {
         />
         <TaskCard
           title="Active Customers"
-          amount="1000"
+          amount={formatNumber(CUSTOMERS.active)}
           iconbackground="bg-[#F2E7FE]"
           icon={
             <svg
@@ -270,7 +230,7 @@ const Home = () => {
         />
         <TaskCard
           title="Inactive Customers"
-          amount="1000"
+          amount={formatNumber(CUSTOMERS.inactive)}
           iconbackground="bg-[#FEECEB]"
           icon={
             <svg
@@ -314,7 +274,7 @@ const Home = () => {
         <Container style=" w-[62%] bg-[#FFFF]">
           <div className=" px-4">
             <p className=" text-14 font-semibold  text-black font-sans ">
-              Customer's Growth - MOM
+              New Customers (Month on Month)
             </p>
           </div>
 
@@ -338,7 +298,11 @@ const Home = () => {
               disbursed="#FF660A"
               awaiting="#29D4C4"
               caption="Customers"
-              total="35,000,000"
+              total={formatNumber(SEGMENTS.personal + SEGMENTS.business)}
+              data={[
+                { name: "disbursed", value: SEGMENTS.personal },
+                { name: "awaiting", value: SEGMENTS.business },
+              ]}
               fillColor="#002639"
               fontSize="18px"
             />
@@ -347,13 +311,13 @@ const Home = () => {
           <div className=" mt-4 flex justify-around px-5">
             <div className=" flex  space-x-5 w-1/2">
               <p className=" font-bold text-[#002639] text-16 font-sans">
-                Personal 60%
+                Personal {percentOf(SEGMENTS.personal, SEGMENTS.personal + SEGMENTS.business)}
               </p>
               <div className=" w-5 h-5 bg-[#FF8009] rounded-full" />
             </div>
             <div className=" flex  space-x-5 w-1/2">
               <p className=" font-bold text-[#002639] text-16 font-sans">
-                Business 60%
+                Business {percentOf(SEGMENTS.business, SEGMENTS.personal + SEGMENTS.business)}
               </p>
               <div className=" w-5 h-5 bg-teal rounded-full" />
             </div>

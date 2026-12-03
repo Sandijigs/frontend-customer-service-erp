@@ -4,6 +4,7 @@ import barIcon from "@assets/icons/bar-icon.svg";
 // import searchIcon from "@assets/icons/search-icon.svg";
 import notificationBellIcon from "@assets/icons/notification-bell.svg";
 import avatar from "@assets/icons/avatar-image.png";
+import { CURRENT_USER } from "@/constants/dashboard";
 const Topbar = () => {
   return (
     <div className="h-[97px] w-screen z-50 shadow-md flex items-center gap-[20px] bg-white">
@@ -26,8 +27,8 @@ const Topbar = () => {
           <div className="flex items-center gap-[13px]">
             <img src={avatar} />
             <span>
-              <p className="text-13 text-black">OluwaKemi</p>
-              <p className="text-12 font-bold text-black">Risk Admin</p>
+              <p className="text-13 text-black">{CURRENT_USER.name}</p>
+              <p className="text-12 font-bold text-black">{CURRENT_USER.role}</p>
             </span>
           </div>
         </div>

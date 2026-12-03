@@ -17,6 +17,7 @@ const SAMPLEA_DATA = [
 ];
 
 interface GrowthChartLineProps {
+  data?: { name: string; value: number }[];
   width?: number;
   height?: number;
   innerRadius?: number;
@@ -90,6 +91,7 @@ const CustomLabel = ({
 };
 
 const PieChartComponent = ({
+  data = SAMPLEA_DATA,
   width,
   height,
   innerRadius,
@@ -110,7 +112,7 @@ const PieChartComponent = ({
   };
 
   return (
-    <PieChart width={width} height={height} data={SAMPLEA_DATA}>
+    <PieChart width={width} height={height} data={data}>
       <Tooltip
         active={tooltipActive}
         formatter={() => "alt"}
@@ -120,7 +122,7 @@ const PieChartComponent = ({
             return (
               <div style={{ backgroundColor: "white", padding: 12 }}>
                 <p style={{ color: "black" }}>
-                  {payload ? `${payload[0].value}` : ""}
+                  {payload ? Number(payload[0].value).toLocaleString("en-US") : ""}
                 </p>
               </div>
             );
@@ -130,14 +132,14 @@ const PieChartComponent = ({
         }}
       />
       <Pie
-        data={SAMPLEA_DATA}
+        data={data}
         innerRadius={innerRadius}
         outerRadius={outerRadius}
         fill="#8884d8"
         // paddingAngle={20}
         dataKey="value"
       >
-        {SAMPLEA_DATA.map((entry, index) => (
+        {data.map((entry, index) => (
           <Cell
             key={`cell-${index}`}
             className="cursor-pointer"

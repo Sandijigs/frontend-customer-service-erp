@@ -10,34 +10,12 @@ import {
 } from "recharts";
 
 const data = [
-  {
-    name: "Monday",
-    customers: 300,
-  },
-  {
-    name: "Tuesday",
-    customers: 500,
-  },
-  {
-    name: "Wenesday",
-    customers: 320,
-  },
-  {
-    name: "Thursday",
-    customers: 500,
-  },
-  {
-    name: "Friday",
-    customers: 400,
-  },
-  {
-    name: "Saturday",
-    customers: 550,
-  },
-  {
-    name: "Sunday",
-    customers: 250,
-  },
+  { name: "Jun", customers: 620 },
+  { name: "Jul", customers: 710 },
+  { name: "Aug", customers: 680 },
+  { name: "Sep", customers: 840 },
+  { name: "Oct", customers: 910 },
+  { name: "Nov", customers: 1050 },
 ];
 
 const CustomTooltip = ({
@@ -51,8 +29,8 @@ const CustomTooltip = ({
     return (
       <div className=" bg-black rounded-lg relative bottom-10">
         <div className="p-2 flex space-x-1 font-sans font-medium text-white text-12">
-          <p>{payload[0].value}</p>
-          <p> {payload[0].name}</p>
+          <p>{payload[0].value.toLocaleString("en-US")}</p>
+          <p>new {payload[0].name}</p>
         </div>
       </div>
     );

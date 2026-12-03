@@ -5,6 +5,14 @@ import Container from "@/components/container";
 import CardTable from "@/components/card-components/CardTable";
 import { Flex, Progress } from "antd";
 import { GoTriangleDown } from "react-icons/go";
+import {
+  TASK_PRIORITY,
+  TASKS,
+  shareOfTasks,
+  TOTAL_TASKS,
+  RECENT_TASKS,
+  formatNumber,
+} from "@/constants/dashboard";
 import StackedBar from "@/components/charts/stacked-barchart";
 const Task = () => {
   const columns = [
@@ -104,64 +112,14 @@ const Task = () => {
     },
   ];
 
-  const dataSource: { [key: string]: React.ReactNode }[] = [
-    {
-      checkbox: <Checkbox />,
-      "S/N": "110101010100",
-      Assignee: "Paul Jack",
-      Category: "Personal Info",
-      "Request Details": "Kindly verify phone...",
-      "Date/Time": "02/09/2022, 10.23.03",
-      "Due Date/Time": "02/09/2022, 10.23.03",
-      "SLA ID/Time Used": "101010",
-      Status: "Review",
-      Priority: "high",
-      Actions: "View",
-    },
-    {
-      "S/N": "110101010100",
-      Assignee: "Sarah fergurson",
-      Category: "Personal",
-      "Request Details": "in review",
-      "Date/Time": "09/04/1934",
-      "Due Date/Time": "09/04/1934",
-      "SLA ID/Time Used": "101010",
-      Status: "Open",
-      Priority: "high",
-      Actions: "View",
-    },
-    {
-      "S/N": "110101010100",
-      Assignee: "Sarah fergurson",
-      Category: "Personal",
-      "Request Details": "in review",
-      "Date/Time": "09/04/1934",
-      "Due Date/Time": "09/04/1934",
-      "SLA ID/Time Used": "101010",
-      Status: "Completed",
-      Priority: "high",
-      Actions: "View",
-    },
-    {
-      "S/N": "110101010100",
-      Assignee: "Sarah fergurson",
-      Category: "Personal",
-      "Request Details": "in review",
-      "Date/Time": "09/04/1934",
-      "Due Date/Time": "09/04/1934",
-      "SLA ID/Time Used": "101010",
-      Status: "Overdue",
-      Priority: "high",
-      Actions: "View",
-    },
-  ];
+  const dataSource: { [key: string]: React.ReactNode }[] = RECENT_TASKS;
 
   return (
     <div className="w-full mt-1 bg-[#F9FDFF] px-10  ">
       <div className="flex flex-wrap justify-between mt-[20px] gap-y-4 ">
         <TaskCardComponent
           title="Your Task"
-          amount="1000"
+          amount={formatNumber(TOTAL_TASKS)}
           background="#E9F4FE"
           icon={
             <svg
@@ -180,7 +138,7 @@ const Task = () => {
         />
         <TaskCardComponent
           title="High Priority Task"
-          amount="597"
+          amount={formatNumber(TASK_PRIORITY.high)}
           background="FEEFCEB"
           icon={
             <svg
@@ -199,7 +157,7 @@ const Task = () => {
         />
         <TaskCardComponent
           title="Low Priority Task"
-          amount="597"
+          amount={formatNumber(TASK_PRIORITY.low)}
           background="#FFF5E5"
           icon={
             <svg
@@ -218,7 +176,7 @@ const Task = () => {
         />
         <TaskCardComponent
           title="Medium Priority Task"
-          amount="597"
+          amount={formatNumber(TASK_PRIORITY.medium)}
           background="#F2E7FE"
           icon={
             <svg
@@ -274,7 +232,7 @@ const Task = () => {
             </div>
             <div className="bg-[#E9F4FE] w-32 h-10 flex items-center justify-center rounded-3xl ">
               <p className="text-[#002639] text-14 font-sans font-bold">
-                13/03/2023
+                02/12/2026
               </p>
             </div>
           </div>
@@ -284,10 +242,12 @@ const Task = () => {
               <div className=" mt-6">
                 <div className="text-14 font-sans font-semibold  flex justify-between pr-3 ">
                   <p className="  text-[#002639]">Open</p>
-                  <p className=" text-[#2196F3]">121,799</p>
+                  <p className=" text-[#2196F3]">
+                    {formatNumber(TASKS.open)}
+                  </p>
                 </div>
                 <Progress
-                  percent={100}
+                  percent={shareOfTasks(TASKS.open)}
                   strokeColor={"#2196F3"}
                   size={[360, 30]}
                   showInfo={false}
@@ -298,10 +258,12 @@ const Task = () => {
               <div className=" mt-3">
                 <div className="text-14 font-sans font-semibold  flex justify-between pr-3 ">
                   <p className="  text-[#002639]">In Progress</p>
-                  <p className=" text-[#FF9800]">50,799</p>
+                  <p className=" text-[#FF9800]">
+                    {formatNumber(TASKS.inProgress)}
+                  </p>
                 </div>
                 <Progress
-                  percent={50}
+                  percent={shareOfTasks(TASKS.inProgress)}
                   strokeColor={"#FF9800"}
                   size={[360, 30]}
                   showInfo={false}
@@ -311,10 +273,12 @@ const Task = () => {
               <div className=" mt-3">
                 <div className="text-14 font-sans font-semibold  flex justify-between pr-3 ">
                   <p className="  text-[#002639]">Completed</p>
-                  <p className=" text-[#4CAF50]">25,799</p>
+                  <p className=" text-[#4CAF50]">
+                    {formatNumber(TASKS.completed)}
+                  </p>
                 </div>
                 <Progress
-                  percent={30}
+                  percent={shareOfTasks(TASKS.completed)}
                   strokeColor={"#4CAF50"}
                   size={[360, 30]}
                   showInfo={false}
@@ -324,10 +288,12 @@ const Task = () => {
               <div className=" mt-3">
                 <div className="text-14 font-sans font-semibold flex justify-between pr-3 ">
                   <p className="  text-[#002639]">Overdue</p>
-                  <p className=" text-[#F44335]">5,799</p>
+                  <p className=" text-[#F44335]">
+                    {formatNumber(TASKS.overdue)}
+                  </p>
                 </div>
                 <Progress
-                  percent={10}
+                  percent={shareOfTasks(TASKS.overdue)}
                   strokeColor={"#F44336"}
                   size={[360, 30]}
                   showInfo={false}

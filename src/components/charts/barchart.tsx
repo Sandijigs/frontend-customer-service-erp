@@ -16,7 +16,7 @@ const formatYAxisLabel = (value: number) => {
 const SAMPLEA_DATA = [
   { month: "Monday", green: 1000 },
   { month: "Tuesday", green: 2000 },
-  { month: "Wenesday", green: 3000 },
+  { month: "Wednesday", green: 3000 },
   { month: "Thursday", green: 4000 },
   { month: "Friday", green: 3000 },
   { month: "Saturday", green: 1000 },
